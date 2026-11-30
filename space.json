@@ -1,8 +1,0 @@
-{
-  "runtime": "typescript",
-  "platformVersion": 31,
-  "entry": "client/dist/index.html",
-  "name": "解と係数の関係 暗算アプリ",
-  "slug": "jie-toxi-shu-noguan-xi-an-suan-apuri",
-  "managedCronJobs": []
-}
