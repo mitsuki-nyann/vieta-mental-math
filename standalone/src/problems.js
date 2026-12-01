@@ -35,7 +35,7 @@ var PATTERNS=[
  {id:"sym", name:"対称式", desc:"α²+β² や 1/α+1/β など、対称式の値を答える。和と積だけから計算する練習"},
  {id:"random", name:"ランダム", desc:"上の4パターンからランダムに出題。バランスよく鍛えたいときにおすすめ"}
 ];
-var selLevel=1, selPattern="random";
+var selLevel=1, selPattern="sumprod";
 
 // ---------- Problem generation (reverse generation) ----------
 function rootsForLevel(lv){
