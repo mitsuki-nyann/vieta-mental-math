@@ -25,8 +25,17 @@
 
 ## Web版
 
-公開中のWeb版は `standalone/index.html`（単一ファイル）です。
-ログイン不要で、ブラウザで開いてそのまま使えます。
+公開中のWeb版は `standalone/` フォルダです。ログイン不要で、ブラウザで開いてそのまま使えます。
+
+```
+standalone/
+  index.html        … 画面の骨組み
+  app.css           … デザイン
+  src/
+    problems.js     … 出題ロジック（逆生成・難易度）
+    storage.js      … 記録と復習キューの保存
+    app.js          … 画面表示・テンキー・クイズの進行
+```
 
 ## 設計書
 

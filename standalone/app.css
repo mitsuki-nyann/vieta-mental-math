@@ -1,0 +1,95 @@
+/* 解と係数の関係 暗算アプリ - スタイル */
+:root{
+  --bg:#f4f7f7; --surface:#ffffff; --surface2:#eef4f3; --ink:#16211f; --muted:#5b6b68; --line:#dbe7e4;
+  --teal:#0f766e; --teal-dark:#0b5e57; --teal-light:#ccfbf1; --amber:#d97706; --amber-bg:#fef3c7; --red:#dc2626; --red-bg:#fef2f2; --green:#15803d; --green-bg:#f0fdf4;
+  --radius:18px; --shadow:0 6px 24px rgba(15,60,55,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1716; --surface:#1a2422; --surface2:#22302d; --ink:#edf5f3; --muted:#9db3ae; --line:#2e423e; --teal:#2dd4bf; --teal-dark:#5eead4; --teal-light:#134e4a; --amber-bg:#451a03; --red-bg:#450a0a; --green-bg:#052e16; --shadow:0 6px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{ -webkit-text-size-adjust:100% }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.65}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px 40px}
+.top{padding:10px 2px 4px}
+.top h1{font-family:"Zen Maru Gothic",sans-serif;font-size:28px;line-height:1.25;margin:6px 0 6px;letter-spacing:.02em}
+.top h1 span{color:var(--teal)}
+.lead{color:var(--muted);font-size:14.5px;margin:0}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{font-size:12px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.badge strong{color:var(--teal)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:16px}
+.card h2{font-size:17px;margin:0 0 4px}
+.card p.sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.label{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:16px 0 8px}
+.label:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#04201c}}
+.lv-desc{background:var(--surface2);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:10px;min-height:52px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.mode-grid{grid-template-columns:1fr}}
+.mode-btn{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:14px}
+.mode-btn b{display:block;font-size:15px}
+.mode-btn span{font-size:12.5px;color:var(--muted)}
+.mode-btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.mode-btn.primary span{color:#d7f5f0}
+.mode-btn:disabled{opacity:.45;cursor:not-allowed}
+.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats-strip div{background:var(--surface2);border-radius:12px;padding:10px 4px}
+.stats-strip b{display:block;font-size:20px;line-height:1.2}
+.stats-strip span{font-size:11.5px;color:var(--muted);font-weight:700}
+.link-btn{background:none;border:none;color:var(--teal);font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:10px 6px}
+/* Quiz */
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:12px 0 4px}
+.progress i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.q-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:700}
+.equation{font-size:clamp(22px,6vw,30px);font-weight:900;text-align:center;padding:22px 8px 8px;letter-spacing:.02em;font-feature-settings:"tnum"}
+.equation .var{font-style:italic}
+.ask{text-align:center;color:var(--muted);font-size:14px;margin:2px 0 14px}
+.fields{display:grid;gap:10px}
+.fields.two{grid-template-columns:1fr 1fr}
+@media(max-width:420px){.fields.two{grid-template-columns:1fr}}
+.field{border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface);text-align:left;width:100%}
+.field.active{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-light)}
+.field small{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+.field .val{display:block;font-size:26px;font-weight:900;min-height:38px;font-feature-settings:"tnum";word-break:break-all}
+.field .val:empty::before{content:"タップして入力";font-size:13px;color:var(--muted);font-weight:500}
+.field.correct{border-color:var(--green);background:var(--green-bg)}
+.field.wrong{border-color:var(--red);background:var(--red-bg)}
+.feedback{border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--green-bg);border:1px solid #bbf7d0}
+.feedback.ng{background:var(--red-bg);border:1px solid #fecaca}
+.feedback b{font-size:15px}
+.steps{margin:8px 0 0;padding-left:18px}
+.steps li{margin:3px 0}
+.tag{display:inline-block;font-size:11px;font-weight:800;background:var(--amber-bg);color:var(--amber);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.key{border:1px solid var(--line);background:var(--surface2);border-radius:14px;font-size:22px;font-weight:800;min-height:58px;padding:6px}
+.key:active{transform:scale(.97)}
+.key.fn{font-size:16px;background:var(--surface);color:var(--teal)}
+.key.go{background:var(--teal);color:#fff;border-color:var(--teal);font-size:16px}
+.quiz-actions{display:flex;gap:10px;margin-top:12px}
+.btn{flex:1;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:800;padding:12px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.btn.primary{color:#04201c}}
+.hidden{display:none !important}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-size:12px}
+td.num,th.num{text-align:right;font-feature-settings:"tnum"}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:none}
+summary{font-weight:800;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.formula{background:var(--surface2);border-radius:10px;padding:10px 12px;font-weight:700;text-align:center;margin:8px 0;font-size:15px}
+.note{font-size:12.5px;color:var(--muted)}
+.footer{ text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+.result-big{font-size:44px;font-weight:900;text-align:center;line-height:1.1}
+.result-big small{font-size:16px;color:var(--muted)}
+.review-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+.review-item b{font-size:15px}
+.pill{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--amber-bg);color:var(--amber)}
