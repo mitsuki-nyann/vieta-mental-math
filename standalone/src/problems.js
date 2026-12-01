@@ -29,11 +29,11 @@ var LEVELS=[
  {lv:6, name:"Lv6 無理数・3次", desc:"2±√3 のような共役ペアと3次方程式。和・積は有理数になる点が攻略の鍵。"}
 ];
 var PATTERNS=[
- {id:"random", name:"ランダム"},
- {id:"sumprod", name:"係数→和・積"},
- {id:"roots", name:"式→解"},
- {id:"coeff", name:"解→式"},
- {id:"sym", name:"対称式"}
+ {id:"sumprod", name:"係数→和・積", desc:"方程式を見て、解の和 α+β と積 αβ を答える。解と係数の関係の基本形"},
+ {id:"roots", name:"式→解", desc:"方程式を見て、2つの解そのものを答える。和と積の手がかりから解のペアを探す練習"},
+ {id:"coeff", name:"解→式", desc:"解が与えられるので、x² + px + q = 0 の p と q を答える。逆向きに考える練習"},
+ {id:"sym", name:"対称式", desc:"α²+β² や 1/α+1/β など、対称式の値を答える。和と積だけから計算する練習"},
+ {id:"random", name:"ランダム", desc:"上の4パターンからランダムに出題。バランスよく鍛えたいときにおすすめ"}
 ];
 var selLevel=1, selPattern="random";
 

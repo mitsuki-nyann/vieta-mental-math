@@ -28,6 +28,7 @@ function updateChips(){
   lvWrap.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed", Number(c.dataset.lv)===selLevel?"true":"false")});
   patWrap.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed", c.dataset.pat===selPattern?"true":"false")});
   var L=LEVELS[selLevel-1]; document.getElementById("lvDesc").innerHTML="<b>"+L.name+"</b> — "+L.desc;
+  var P=PATTERNS.filter(function(x){return x.id===selPattern})[0]; if(P) document.getElementById("patDesc").innerHTML="<b>"+P.name+"</b> — "+P.desc;
 }
 updateChips();
 
